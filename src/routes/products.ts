@@ -1,7 +1,5 @@
 import { Router, Request, Response } from "express";
-import { query } from "../db";
-
-// PURE NODE.JS //
+import { prisma } from "../prisma";
 
 const productsRouter = Router();
 
@@ -19,11 +17,11 @@ const productsRouter = Router();
  */
 productsRouter.get("/", async (req: Request, res: Response) => {
   try {
-    const result = await query("SELECT * from products");
-    res.json(result.rows);
+    const result = await prisma.product.findMany({});
+    res.json(result);
   } catch (error) {
     console.error("Error fetching products:", error);
-    res.status(500).json({ error: "Failed to fetch products" });
+    res.status(500).json({ error: "Failed to fetch Products" });
   }
 });
 
@@ -45,18 +43,18 @@ productsRouter.get("/", async (req: Request, res: Response) => {
  */
 productsRouter.get("/:id", async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
+    const id = req.params.id as string;
 
-    const result = await query("SELECT * FROM products WHERE id = $1", [id]);
+    const result = await prisma.product.findUnique({ where: { id } });
 
-    if (result.rows.length === 0) {
+    if (!result) {
       return res.status(404).json({ error: "Product not found" });
     }
 
-    res.json(result.rows[0]);
+    res.json(result);
   } catch (error) {
     console.error("Error fetching product:", error);
-    res.status(500).json({ error: "Failed to fetch product" });
+    res.status(500).json({ error: "Failed to fetch Product" });
   }
 });
 
