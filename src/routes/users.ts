@@ -21,7 +21,7 @@ usersRouter.get("/", async (_req: Request, res: Response) => {
     res.json(users);
   } catch (error) {
     console.error("Error fetching users:", error);
-    res.status(500).json({ error: "Failed to fetch users" });
+    res.status(500).json({ error: "Failed to fetch Users" });
   }
 });
 
@@ -56,7 +56,7 @@ usersRouter.get("/:id", async (req: Request, res: Response) => {
     res.json(user);
   } catch (error) {
     console.error("Error fetching user");
-    res.status(500).json({ error: "Failed to fetch users" });
+    res.status(500).json({ error: "Failed to fetch User" });
   }
 });
 
